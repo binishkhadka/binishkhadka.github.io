@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BK Apps — FlashLog, Swing Trade Signals and Crowd Crusher</title>
-<meta name="description" content="BK Apps makes small, single-job apps for iPhone and Android: FlashLog logs what you spend in three taps, Swing Trade Signals scores technical setups, and Crowd Crusher is a one-thumb crowd runner.">
+<title>BK Apps — Binish Khadka</title>
+<meta name="description" content="Log what you spend in three taps, size a trade before you take it, and get a run in while you wait. Apps for iPhone and Android, plus a free position size calculator.">
 <meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/img/monogram.svg" type="image/svg+xml">
 <link rel="canonical" href="https://binishkhadka.github.io/">
 
-<meta property="og:site_name" content="BK Apps">
-<meta property="og:title" content="Two apps for your money. One game for the queue you're stuck in.">
+<meta property="og:title" content="Two apps for your money. One for the queue you're stuck in.">
 <meta property="og:description" content="FlashLog logs what you spend in three taps. Swing Trade Signals scores technical setups with an entry, a stop and a risk-to-reward. Crowd Crusher is coming.">
 <meta property="og:image" content="https://binishkhadka.github.io/img/og-card.png">
 <meta property="og:url" content="https://binishkhadka.github.io/">
@@ -24,31 +23,15 @@
 <link rel="stylesheet" href="/assets/base.css">
 <script defer src="/assets/site.js"></script>
 <style>
-  /* One vertical rhythm for every full-width section, so the bands, the help
-     block and the footer breathe at the same rate instead of three rates. */
-  :root { --section-y: clamp(64px, 8vw, 112px); }
+  /* ---- masthead --------------------------------------------------------- */
+  .top { padding-block: 28px 0; }
+  .top .inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .monogram { width: 34px; height: 34px; display: block; }
 
-  /* ---- hero ------------------------------------------------------------- */
-  .hero { padding-block: clamp(48px, 8vw, 96px) clamp(48px, 6vw, 80px); }
-  .hero h1 { max-width: 18ch; font-size: clamp(2.6rem, 1.2rem + 5.2vw, 5rem); }
-  .hero .lede { margin-top: 24px; }
-  .hero .meta { margin-bottom: 20px; }
-
-  /* The app index: the three products, by name and icon, before any scrolling.
-     A visitor who came for one app finds it in one tap. */
-  .appindex { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .appindex a {
-    display: flex; align-items: center; gap: 12px;
-    padding: 8px 18px 8px 8px; min-height: 52px;
-    border: 1px solid var(--line-2); border-radius: 16px;
-    background: var(--surface);
-    color: var(--text); text-decoration: none;
-    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
-  }
-  .appindex a:hover { border-color: var(--field); transform: translateY(-1px); }
-  .appindex img { width: 36px; height: 36px; border-radius: 9px; display: block; }
-  .appindex .nm { font-weight: 600; font-size: .9375rem; line-height: 1.2; display: block; }
-  .appindex .st { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); display: block; margin-top: 2px; }
+  .hero { padding-block: clamp(40px, 7vw, 80px) clamp(36px, 5vw, 60px); }
+  .hero h1 { max-width: 15ch; }
+  .hero .lede { margin-top: 22px; }
+  .hero .meta { margin-bottom: 18px; }
 
   /* ---- product bands ---------------------------------------------------- */
   /* Full-bleed, each tinted with its own product's accent. Adjacent bands butt
@@ -57,8 +40,7 @@
   .band {
     background: color-mix(in oklab, var(--accent) 7%, var(--canvas));
     border-block-start: 1px solid color-mix(in oklab, var(--accent) 16%, var(--line));
-    padding-block: var(--section-y);
-    scroll-margin-top: 0;
+    padding-block: clamp(52px, 7vw, 92px);
   }
   @media (prefers-color-scheme: light) {
     .band { background: color-mix(in oklab, var(--accent) 5%, var(--canvas)); }
@@ -75,45 +57,26 @@
     .band--cc  { --accent: #8A5E06; }
   }
 
-  .band .inner { display: grid; gap: clamp(36px, 5vw, 64px); }
+  .band .inner { display: grid; gap: clamp(30px, 5vw, 56px); }
   @media (min-width: 900px) {
-    /* Copy gets 5 parts, pictures 6: the copy column is capped by its own
-       46ch measure anyway, and the extra width goes to the phones. */
-    .band .inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+    .band .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
     .band--fl .inner, .band--cc .inner { direction: rtl; }
     .band--fl .inner > *, .band--cc .inner > * { direction: ltr; }
   }
 
-  /* Icon + product name. The benefit headline sells; this tells the visitor
-     what to search for in the store, which the old layout never said aloud. */
-  .app-id { display: flex; align-items: center; gap: 18px; }
+  .idrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .idrow .n { color: var(--text); font-variant-numeric: tabular-nums; }
   .appicon {
-    width: 80px; height: 80px; border-radius: 18px; display: block; flex: none;
+    width: 62px; height: 62px; border-radius: 14px; display: block;
     /* No containment border. On this ground each icon has its own edge —
        which is the entire argument for changing the canvas. */
-    box-shadow: 0 12px 30px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+    box-shadow: 0 10px 26px -12px color-mix(in oklab, var(--accent) 60%, transparent);
   }
-  .app-name { font-weight: 600; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 8px; }
-  .idrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .idrow .n { color: var(--text); font-variant-numeric: tabular-nums; }
-
-  .band h2 { margin: 32px 0 16px; max-width: 18ch; }
-  .band .say { color: var(--text-2); margin: 0; max-width: 46ch; font-size: 1.0625rem; }
-  /* The disclaimer is its own line, not the tail of a paragraph: it has to be
-     seen, not discovered. */
-  .band .note {
-    margin: 16px 0 0; max-width: 46ch;
-    font-size: .875rem; font-weight: 500; color: var(--text);
-    padding-inline-start: 12px;
-    border-inline-start: 2px solid color-mix(in oklab, var(--accent) 70%, var(--text));
-  }
-  .band .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
-  .band .doclinks { margin-top: 14px; }
+  .band h2 { margin: 18px 0 12px; }
+  .band .say { color: var(--text-2); margin: 0 0 24px; max-width: 46ch; font-size: 1.0625rem; }
+  .band .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
 
   /* ---- screenshots ------------------------------------------------------ */
-  /* Narrow: a swipe strip, where a phone cut at the edge says "there is more".
-     Wide: the strip is a fixed row of three, all whole, the middle one lifted.
-     A phone cut off at a column edge on a desktop reads as a layout bug. */
   .shots {
     display: flex; gap: 14px;
     padding: 4px 4px 12px;
@@ -129,23 +92,12 @@
   }
   .shots > * { flex: 0 0 auto; width: min(196px, 52vw); scroll-snap-align: start; }
   .shots:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; border-radius: 8px; }
-  @media (min-width: 900px) {
-    .shots {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(12px, 1.6vw, 20px);
-      overflow: visible; padding: 28px 0 0;
-      max-width: 640px; margin-inline: auto; width: 100%;
-    }
-    .shots > * { width: auto; }
-    .shots > :nth-child(2) { transform: translateY(-28px); }
-  }
 
   .mock {
     border-radius: 18px; padding: 20px; background: var(--surface);
     border: 1px solid color-mix(in oklab, var(--accent) 22%, var(--line));
     font-family: 'Geist Mono', ui-monospace, monospace; font-size: .8125rem;
     box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--accent) 45%, transparent);
-    max-width: 520px; width: 100%; margin-inline: auto;
   }
   .mock .row { display: flex; justify-content: space-between; gap: 12px; padding-block: 9px; border-block-end: 1px solid var(--line); }
   .mock .row:last-child { border: 0; }
@@ -154,72 +106,45 @@
   .mock .tick { color: color-mix(in oklab, var(--accent) 80%, var(--text)); }
   .mock .cap { color: var(--text-3); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 0; }
 
-  /* ---- help ------------------------------------------------------------- */
-  .help { padding-block: var(--section-y); border-block-start: 1px solid var(--line); }
-  .help .inner { display: grid; gap: 20px 64px; }
-  @media (min-width: 900px) { .help .inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
-  .help h2 { margin-top: 14px; }
-  .help p { color: var(--text-2); max-width: 52ch; margin: 0; font-size: 1.0625rem; }
-  .help p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--field); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .help p a:hover { text-decoration-color: var(--text); }
-  .help .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .close { padding-block: clamp(48px, 6vw, 76px); }
+  .close p { color: var(--text-2); max-width: 52ch; margin: 18px 0 0; }
+  .close a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--field); }
+  .close a:hover { border-color: var(--text); }
 </style>
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
-
 <header class="top">
   <div class="wrap inner">
-    <a class="brand" href="/" aria-label="BK Apps home">
-      <img src="/img/monogram.svg" width="32" height="32" alt="">
-      <span aria-hidden="true">BK Apps</span>
-    </a>
-    <nav aria-label="Primary">
-      <ul class="nav">
-        <li><a href="#apps">Apps</a></li>
-        <li><a href="/support/">Support</a></li>
-      </ul>
-    </nav>
+    <a href="/" aria-label="BK Apps home"><img class="monogram" src="/img/monogram.svg" width="34" height="34" alt=""></a>
+    <p class="meta">iOS &amp; Android</p>
   </div>
 </header>
 
-<main id="main">
-  <section class="wrap hero" aria-labelledby="hero-title">
-    <p class="meta">iPhone &amp; Android · Two live · one in development</p>
-    <h1 id="hero-title">Two apps for your money. One game for the queue you're stuck in.</h1>
+<main>
+  <section class="wrap hero">
+    <p class="meta">Two live · one in development</p>
+    <h1>Two apps for your money. One for the queue you're stuck in.</h1>
     <p class="lede">
       Each one does a single job, does it in seconds, and hands the phone
       straight back. Nothing to sign up for before you can start.
     </p>
-    <ul class="appindex" aria-label="The apps">
-      <li><a href="#sts"><img src="/img/swing-trade-signals.webp" width="36" height="36" alt=""><span><span class="nm">Swing Trade Signals</span><span class="st">Stocks · Available</span></span></a></li>
-      <li><a href="#fl"><img src="/img/flashlog.webp" width="36" height="36" alt=""><span><span class="nm">FlashLog</span><span class="st">Spending · Available</span></span></a></li>
-      <li><a href="#cc"><img src="/img/crowd-crusher.webp" width="36" height="36" alt=""><span><span class="nm">Crowd Crusher</span><span class="st">Game · Coming soon</span></span></a></li>
-    </ul>
   </section>
 
-  <div id="apps">
-
   <!-- 01 ───────────────────────────────────────────────────────────────── -->
-  <section class="band band--sts" id="sts" aria-labelledby="sts-name">
+  <section class="band band--sts">
     <div class="wrap inner">
       <div>
-        <div class="app-id">
-          <img class="appicon" src="/img/swing-trade-signals.webp" width="80" height="80" alt="">
-          <div>
-            <p class="app-name" id="sts-name">Swing Trade Signals</p>
-            <p class="meta idrow"><span class="n">01</span> Stocks · Educational <span class="chip">Available</span></p>
-          </div>
-        </div>
-        <h2>Every setup scored, with the entry, target and stop worked out</h2>
+        <p class="meta idrow"><span class="n">01</span> Stocks · Educational <span class="chip">Available</span></p>
+        <img class="appicon" src="/img/swing-trade-signals.webp" width="62" height="62" alt="Swing Trade Signals app icon">
+        <h2>Know the size before you take the trade</h2>
         <p class="say">
           Technical swing-trade setups on US stocks, each scored and laid out
           the same way: what the screen picked up, where the entry sits, where
-          the target and the stop go, and the risk-to-reward that falls out of
-          them. The homework is already typed up. What you do with it is your call.
+          the stop goes, and the risk-to-reward that falls out of the two. The
+          homework is already typed up. What you do with it is your call.
+          Educational — not financial advice.
         </p>
-        <p class="note">Educational — not financial advice.</p>
         <div class="actions">
           <!-- No country code in Apple links: Apple routes each visitor to
                their own store instead of showing everyone outside the US an
@@ -231,34 +156,26 @@
             <img src="/img/googleplay.png" alt="Get it on Google Play" width="135" height="49">
           </a>
         </div>
-        <ul class="doclinks" aria-label="Swing Trade Signals help and legal">
-          <li><a href="/support/swing-trade-signals/">Support</a></li>
-          <li><a href="/privacy-policy/">Privacy</a></li>
-          <li><a href="/privacy-policy/terms.html">Terms</a></li>
-        </ul>
+        <div class="quietlinks">
+          <a href="/support/swing-trade-signals/">Support</a>
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/privacy-policy/terms.html">Terms</a>
+        </div>
       </div>
-      <!-- Exported from the live Play Store listing. Not lazy: on a laptop the
-           first band starts above the fold, and lazy-loading a visible image
-           only delays it. -->
       <div class="shots" tabindex="0" role="group" aria-label="Swing Trade Signals screenshots">
-        <div class="device"><img src="/img/shots/sts-alerts.webp" width="560" height="1089" alt="Signal Alerts: a list of tickers, each with a star score, price, setup tags and risk-to-reward" decoding="async"></div>
-        <div class="device"><img src="/img/shots/sts-setup.webp" width="560" height="1089" alt="Trade Setup for one ticker: entry, target and stop loss with the risk-to-reward" decoding="async"></div>
-        <div class="device"><img src="/img/shots/sts-watchlist.webp" width="560" height="1089" alt="Watchlist of saved tickers, each marked BUY, HOLD or SELL" decoding="async"></div>
+        <div class="device"><img src="/img/shots/sts-dashboard.webp" width="560" height="1089" alt="The Swing Trade Signals dashboard: today's BUY signals, market sentiment and the Fear &amp; Greed index" loading="lazy" decoding="async"></div>
+        <div class="device"><img src="/img/shots/sts-alerts.webp" width="560" height="1089" alt="Signal Alerts: a list of scored US stock setups, each with its risk-to-reward" loading="lazy" decoding="async"></div>
+        <div class="device"><img src="/img/shots/sts-setup.webp" width="560" height="1089" alt="A Trade Setup: the signal entry, target and stop loss for one stock" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>
 
   <!-- 02 ───────────────────────────────────────────────────────────────── -->
-  <section class="band band--fl" id="fl" aria-labelledby="fl-name">
+  <section class="band band--fl">
     <div class="wrap inner">
       <div>
-        <div class="app-id">
-          <img class="appicon" src="/img/flashlog.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
-          <div>
-            <p class="app-name" id="fl-name">FlashLog</p>
-            <p class="meta idrow"><span class="n">02</span> Spending <span class="chip">Available</span></p>
-          </div>
-        </div>
+        <p class="meta idrow"><span class="n">02</span> Spending <span class="chip">Available</span></p>
+        <img class="appicon" src="/img/flashlog.webp" width="62" height="62" alt="FlashLog app icon">
         <h2>Log what you spent before you put your card away</h2>
         <p class="say">
           Three taps, no account, no sign-up, no bank to connect. It works with
@@ -273,11 +190,11 @@
             <img src="/img/googleplay.png" alt="Get it on Google Play" width="135" height="49">
           </a>
         </div>
-        <ul class="doclinks" aria-label="FlashLog help and legal">
-          <li><a href="/support/flashlog/">Support</a></li>
-          <li><a href="/flashlog-legal/">Privacy</a></li>
-          <li><a href="/flashlog-legal/terms.html">Terms</a></li>
-        </ul>
+        <div class="quietlinks">
+          <a href="/support/flashlog/">Support</a>
+          <a href="/flashlog-legal/">Privacy</a>
+          <a href="/flashlog-legal/terms.html">Terms</a>
+        </div>
       </div>
       <div class="shots" tabindex="0" role="group" aria-label="FlashLog screenshots">
         <div class="device"><img src="/img/shots/flashlog-add.webp" width="560" height="1212" alt="Adding an expense in FlashLog: amount, category, done" loading="lazy" decoding="async"></div>
@@ -288,16 +205,11 @@
   </section>
 
   <!-- 03 ───────────────────────────────────────────────────────────────── -->
-  <section class="band band--cc" id="cc" aria-labelledby="cc-name">
+  <section class="band band--cc">
     <div class="wrap inner">
       <div>
-        <div class="app-id">
-          <img class="appicon" src="/img/crowd-crusher.webp" width="80" height="80" alt="" loading="lazy" decoding="async">
-          <div>
-            <p class="app-name" id="cc-name">Crowd Crusher</p>
-            <p class="meta idrow"><span class="n">03</span> Game <span class="chip" data-soon>In development</span></p>
-          </div>
-        </div>
+        <p class="meta idrow"><span class="n">03</span> Game <span class="chip" data-soon>In development</span></p>
+        <img class="appicon" src="/img/crowd-crusher.webp" width="62" height="62" alt="Crowd Crusher app icon">
         <h2>Run at the gate that doubles your crowd</h2>
         <p class="say">
           Not the one that halves it. Get what is left of your army through the
@@ -307,29 +219,12 @@
         <div class="actions">
           <a class="btn btn--ghost" href="mailto:bkappsupport@gmail.com?subject=Tell%20me%20when%20Crowd%20Crusher%20is%20out">Tell me when it's out</a>
         </div>
-        <ul class="doclinks" aria-label="Crowd Crusher help and legal">
-          <li><a href="/support/crowd-crusher/">Support</a></li>
-          <li><a href="/crowdcrusher-legal/">Privacy</a></li>
-          <li><a href="/crowdcrusher-legal/terms.html">Terms</a></li>
-        </ul>
+        <div class="quietlinks">
+          <a href="/support/crowd-crusher/">Support</a>
+          <a href="/crowdcrusher-legal/">Privacy</a>
+          <a href="/crowdcrusher-legal/terms.html">Terms</a>
+        </div>
       </div>
-
-      <!-- SCREENSHOTS, ready for when img/shots/cc-1.webp, cc-2.webp and
-           cc-3.webp exist. To switch over:
-             1. Export each 1080x2400 capture at 560x1244 (same 9:20 ratio,
-                same 560 width as the other strips), as webp.
-             2. Replace each alt="" placeholder below with what that screen
-                actually shows. An alt that says "screenshot 1" is worse than
-                none.
-             3. Delete the .mock block, and uncomment this one.
-      <div class="shots" tabindex="0" role="group" aria-label="Crowd Crusher screenshots">
-        <div class="device"><img src="/img/shots/cc-1.webp" width="560" height="1244" alt="DESCRIBE SCREEN 1" loading="lazy" decoding="async"></div>
-        <div class="device"><img src="/img/shots/cc-2.webp" width="560" height="1244" alt="DESCRIBE SCREEN 2" loading="lazy" decoding="async"></div>
-        <div class="device"><img src="/img/shots/cc-3.webp" width="560" height="1244" alt="DESCRIBE SCREEN 3" loading="lazy" decoding="async"></div>
-      </div>
-      -->
-      <!-- Fallback until the screenshots land: an honest HTML mock of a gate
-           choice, not a picture pretending to be the game. -->
       <div class="mock" role="img" aria-label="Example of a gate choice: one gate doubles the crowd, the other halves it">
         <div class="row"><span class="k">Crowd</span><span class="v">148</span></div>
         <div class="row"><span class="tick">Left gate</span><span class="v">× 2</span></div>
@@ -340,69 +235,20 @@
     </div>
   </section>
 
-  </div>
-
-  <section class="help" aria-labelledby="help-title">
-    <div class="wrap inner">
-      <div>
-        <p class="meta">Support</p>
-        <h2 id="help-title">Something broken?</h2>
-      </div>
-      <div>
-        <p>
-          Email <a href="mailto:bkappsupport@gmail.com">bkappsupport@gmail.com</a>
-          and a person answers, not a ticket queue. Common questions are already
-          answered on the support pages.
-        </p>
-        <div class="actions">
-          <a class="btn" href="/support/">Browse support</a>
-          <a class="btn btn--ghost" href="mailto:bkappsupport@gmail.com">Email support</a>
-        </div>
-      </div>
-    </div>
+  <section class="wrap close">
+    <p class="meta">Something broken?</p>
+    <p>
+      Email <a href="mailto:bkappsupport@gmail.com">bkappsupport@gmail.com</a>
+      and a person answers, not a ticket queue. Common questions are already
+      answered on <a href="/support/">support</a>.
+    </p>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/" aria-label="BK Apps home">
-          <img src="/img/monogram.svg" width="28" height="28" alt="" loading="lazy">
-          <span aria-hidden="true">BK Apps</span>
-        </a>
-        <p>Small, single-job apps for iPhone and Android.</p>
-        <p><a href="mailto:bkappsupport@gmail.com">bkappsupport@gmail.com</a></p>
-      </div>
-      <nav class="foot-col" aria-labelledby="f-sts">
-        <p class="meta" id="f-sts">Swing Trade Signals</p>
-        <ul>
-          <li><a href="/support/swing-trade-signals/">Support</a></li>
-          <li><a href="/privacy-policy/">Privacy</a></li>
-          <li><a href="/privacy-policy/terms.html">Terms</a></li>
-        </ul>
-      </nav>
-      <nav class="foot-col" aria-labelledby="f-fl">
-        <p class="meta" id="f-fl">FlashLog</p>
-        <ul>
-          <li><a href="/support/flashlog/">Support</a></li>
-          <li><a href="/flashlog-legal/">Privacy</a></li>
-          <li><a href="/flashlog-legal/terms.html">Terms</a></li>
-        </ul>
-      </nav>
-      <nav class="foot-col" aria-labelledby="f-cc">
-        <p class="meta" id="f-cc">Crowd Crusher</p>
-        <ul>
-          <li><a href="/support/crowd-crusher/">Support</a></li>
-          <li><a href="/crowdcrusher-legal/">Privacy</a></li>
-          <li><a href="/crowdcrusher-legal/terms.html">Terms</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-base">
-      <span>&copy; <span data-year>2026</span> Binish Khadka</span>
-      <span>Swing Trade Signals is educational and is not financial advice.</span>
-    </div>
+<footer>
+  <div class="wrap inner">
+    <span>&copy; <span data-year>2026</span> Binish Khadka</span>
+    <span><a href="/support/">Support</a></span>
   </div>
 </footer>
 

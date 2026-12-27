@@ -209,27 +209,18 @@ p { text-wrap: pretty; }   /* kills orphans; never use balance on body copy */
 .badges--sm .badge img { height: 38px; }
 .badges--sm .badge.gp img { height: 45px; }
 
-/* Per-app Support / Privacy / Terms. These sit next to legal documents and
-   are what a reviewer from Apple or Google looks for, so they must read as
-   links at a glance: sans, body colour, a real underline. Not buttons — they
-   are secondary to the store badges and should not compete with them.
-   Each link is 44px tall (WCAG 2.2 asks 24; a thumb asks 44). The underline
-   uses --field, which clears 3:1 on every band tint. */
-.doclinks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
-.doclinks a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: .9375rem;
-  font-weight: 500;
-  color: var(--text-2);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--field);
-  text-underline-offset: 5px;
-  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+.quietlinks { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+.quietlinks a {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  color: var(--text-3);
+  text-decoration: none;
+  padding: 11px 10px;          /* 44px tall: these sit next to legal documents */
+  border-radius: 6px;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
-.doclinks a:hover { color: var(--text); text-decoration-color: var(--text); }
+.quietlinks a:hover { color: var(--text); background: var(--surface-2); }
 
 /* Device frame. The bezel plus a 1px top highlight is what makes a screenshot
    read as a lit object rather than a pasted rectangle. */
@@ -251,63 +242,24 @@ p { text-wrap: pretty; }   /* kills orphans; never use balance on body copy */
   background: var(--surface-2);  /* placeholder while a lazy image loads */
 }
 
-/* ------------------------------------------------------------- masthead --- */
-.skip {
-  position: absolute; left: 16px; top: -100px; z-index: 10;
-  padding: 10px 16px; border-radius: 8px;
-  background: var(--text); color: var(--canvas);
-  font-weight: 600; text-decoration: none;
-}
-.skip:focus-visible { top: 12px; }
-
-.top { padding-block: 20px; }
-.top .inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand {
-  display: inline-flex; align-items: center; gap: 10px;
-  color: var(--text); text-decoration: none;
-  font-family: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
-  font-weight: 700; font-size: 1.1875rem; letter-spacing: -.02em;
-  min-height: 44px;
-}
-.brand img { display: block; width: 32px; height: 32px; }
-.nav { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-.nav a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  padding-inline: 14px; border-radius: 999px;
-  color: var(--text-2); text-decoration: none;
-  font-size: .9375rem; font-weight: 500;
-  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
-}
-.nav a:hover { color: var(--text); background: var(--surface-2); }
-
-/* --------------------------------------------------------------- footer --- */
-/* The footer is where store reviewers and careful users look for the legal
-   pages, so every app's Privacy and Terms are listed here, not only beside
-   the app. */
-.site-foot {
+footer {
   border-top: 1px solid var(--line);
   background: var(--well);
-  padding-block: 56px 36px;
-  color: var(--text-3);
-  font-size: .9375rem;
+  padding-block: 40px;
+  margin-top: 0;
 }
-.foot-grid { display: grid; gap: 36px 32px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-.foot-brand p { margin: 12px 0 0; color: var(--text-2); max-width: 30ch; }
-.foot-brand .brand img { width: 28px; height: 28px; }
-.site-foot ul { list-style: none; margin: 10px 0 0; padding: 0; }
-.site-foot li a,
-.foot-brand p a {
-  display: inline-flex; align-items: center; min-height: 32px;
-  color: var(--text-2); text-decoration: none;
-  transition: color var(--dur) var(--ease);
+footer .inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
 }
-.site-foot li a:hover,
-.foot-brand p a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
-.foot-base {
-  margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line-2);
-  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
-  font-family: 'Geist Mono', ui-monospace, monospace; font-size: .75rem; letter-spacing: .04em;
-}
+footer,
+footer a { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .75rem; letter-spacing: .04em; }
+footer { color: var(--text-3); }
+footer a { color: var(--text-3); text-decoration: none; }
+footer a:hover { color: var(--text); }
 
 .sr-only {
   position: absolute;
@@ -336,5 +288,5 @@ p { text-wrap: pretty; }   /* kills orphans; never use balance on body copy */
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
-  .btn:hover, .appindex a:hover { transform: none; }
+  .btn:hover, .tool:hover { transform: none; }
 }

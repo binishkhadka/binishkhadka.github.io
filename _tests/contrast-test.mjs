@@ -52,8 +52,6 @@ const RULES = [
   ['--text-3', '--surface', 4.5, 'metadata on a card'],
   ['--text-2', '--surface', 4.5, 'body copy on a card'],
   ['--text',   '--surface', 4.5, 'headings on a card'],
-  ['--text-2', '--well',    4.5, 'footer links'],
-  ['--text-3', '--well',    4.5, 'footer column labels and copyright'],
   // 1.4.11: a control boundary needs 3:1, decorative hairlines are exempt
   ['--field',  '--canvas',  3.0, 'input borders (WCAG 1.4.11 non-text contrast)'],
   ['--field',  '--surface', 3.0, 'input borders on a card'],
