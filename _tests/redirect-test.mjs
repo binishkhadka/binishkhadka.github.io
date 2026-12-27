@@ -1,7 +1,7 @@
 /*
  * Checks redirect.js against real user-agent strings.
  *
- *   node tools/redirect-test.mjs
+ *   node _tests/redirect-test.mjs
  *
  * Run it after any edit to redirect.js. The case that matters is "iPad
  * iPadOS 17": an iPad and a Mac send the SAME user-agent string, and only
